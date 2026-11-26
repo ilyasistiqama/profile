@@ -25,7 +25,7 @@ const en = {
     },
     portfolio: {
       title: "Fullstack Projects | Ilyas Istiqama",
-      description: "Projects by Ilyas Istiqama: SIMPe livestock SaaS, Terik website, Synn Store e-commerce, RMP & SERGIO for Petrokimia Gresik, a PDF signing app, a COGS calculator, and an expert system.",
+      description: "Projects by Ilyas Istiqama, including SIMPe, Terik, Synn Store, RMP & SERGIO, PDFKit ID for signing and OCR, a COGS calculator, and an expert system.",
     },
     contact: {
       title: "Contact Ilyas Istiqama | Web Development & Careers",
@@ -68,10 +68,6 @@ const en = {
   },
   selected: {
     title: "Selected work",
-    subtitle: "2022 — present",
-    freelance: "Freelance",
-    personal: "Personal",
-    for_client: "for",
     all: "See all projects",
   },
   stats: {

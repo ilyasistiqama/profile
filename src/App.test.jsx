@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { ThemeProvider } from "./context/ThemeProvider";
@@ -26,21 +26,19 @@ function renderAt(path) {
 }
 
 describe("routing", () => {
-  test("home shows professional highlights and the contribution section without featured projects", async () => {
+  test("home shows professional highlights, selected projects, and GitHub contributions", async () => {
     renderAt("/");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Ilyas");
-    expect(screen.queryByRole("heading", { name: "Featured projects" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("article")).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "GitHub contributions" })).toBeInTheDocument();
     expect(screen.getByText("Projects as PIC")).toBeInTheDocument();
     expect(screen.queryByText("GPA / 4.00")).not.toBeInTheDocument();
     expect(screen.getByText(/I'm currently Staff IT/)).toBeInTheDocument();
-    // Indeks "Selected work": klien di kiri, link ke kartu proyek di halaman portfolio
-    expect(screen.getByRole("heading", { name: "Selected work" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "CV. Mamorasoft" })).toBeInTheDocument();
-    expect(screen.getByText("for Petrokimia Gresik")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "CV. Mamorasoft" })).toHaveAttribute("href", "/experience#experience-cv-mamorasoft");
-    expect(screen.getByRole("link", { name: /SIMPe/ })).toHaveAttribute("href", "/portfolio#project-carouselSimpeIndicators");
+    const selectedWork = within(screen.getByRole("region", { name: "Selected work" }));
+    expect(selectedWork.getAllByRole("article")).toHaveLength(3);
+    expect(selectedWork.getByRole("link", { name: "SIMPe" })).toHaveAttribute("href", "/portfolio#project-carouselSimpeIndicators");
+    expect(selectedWork.getByRole("link", { name: "PDFKit ID" })).toHaveAttribute("href", "/portfolio#project-carouselTtdPdfIndicators");
+    expect(selectedWork.getByRole("link", { name: "Kalkulator HPP" })).toHaveAttribute("href", "/portfolio#project-carouselHppIndicators");
+    expect(selectedWork.getByRole("link", { name: "See all projects" })).toHaveAttribute("href", "/portfolio");
     expect(await screen.findByText(/Contribution data is not available yet/)).toBeInTheDocument();
   });
 

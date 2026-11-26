@@ -25,7 +25,7 @@ const id = {
     },
     portfolio: {
       title: "Proyek Fullstack | Ilyas Istiqama",
-      description: "Portofolio Ilyas Istiqama: SaaS peternakan SIMPe, website Terik, e-commerce Synn Store, sistem RMP & SERGIO Petrokimia Gresik, Tanda Tangan PDF, Kalkulator HPP, dan sistem pakar.",
+      description: "Portofolio Ilyas Istiqama mencakup SIMPe, Terik, Synn Store, RMP & SERGIO, PDFKit ID untuk tanda tangan dan OCR, Kalkulator HPP, serta sistem pakar.",
     },
     contact: {
       title: "Kontak Ilyas Istiqama | Peluang Kerja & Proyek Web",
@@ -67,11 +67,7 @@ const id = {
     hire_me: "Hubungi saya",
   },
   selected: {
-    title: "Kerjaan pilihan",
-    subtitle: "2022 — sekarang",
-    freelance: "Freelance",
-    personal: "Pribadi",
-    for_client: "untuk",
+    title: "Proyek pilihan",
     all: "Lihat semua proyek",
   },
   stats: {

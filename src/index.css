@@ -9,8 +9,7 @@
 /*
  * "desk:" = laptop, PC, TV: layar >= 768px DAN input utamanya bukan sentuhan
  * (mouse/touchpad = pointer fine, remote TV = pointer none).
- * HP & tablet (pointer coarse) tetap pakai tampilan mobile walau layarnya lebar,
- * jadi dock-nya di bawah. Dipakai untuk posisi dock (lihat Dock.jsx).
+ * HP & tablet (pointer coarse) tetap memakai gaya kontrol sentuh walau layarnya lebar.
  */
 @custom-variant desk {
   @media (min-width: 48rem) and (pointer: fine), (min-width: 48rem) and (pointer: none) {

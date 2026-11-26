@@ -27,8 +27,8 @@ function relatedProjects(company) {
   );
 }
 
-// Posisi "top" untuk kolom kiri yang menempel (sticky), dihitung supaya kolom berada
-// di tengah layar secara vertikal (sejajar dock). Kalau kolom lebih tinggi dari layar,
+// Posisi "top" untuk kolom kanan yang menempel (sticky), dihitung supaya kolom berada
+// di tengah layar secara vertikal. Kalau kolom lebih tinggi dari layar,
 // cukup beri jarak kecil dari atas.
 function useCenteredStickyTop(minTop = 24) {
   const ref = useRef(null);
@@ -165,7 +165,7 @@ export default function Experience() {
     <section id="experience" className="px-4 pt-12 pb-16 sm:px-5 sm:pb-20 md:pt-20">
       <div className="mx-auto min-w-0 max-w-6xl lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,260px)] lg:gap-10 xl:gap-16">
         {/* Ringkasan masa kerja sekaligus navigasi ke setiap perusahaan. */}
-        {/* Desktop: kolom ini di kanan (dock sudah di kiri), "top" dihitung oleh useCenteredStickyTop.
+        {/* Desktop: kolom ini di kanan, "top" dihitung oleh useCenteredStickyTop.
             Di HP urutannya tetap: judul dulu, baru timeline. */}
         <div
           ref={stickyRef}

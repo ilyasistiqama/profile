@@ -37,29 +37,28 @@ import terik2 from '../assets/images/project/terik/terik-2.webp';
 import terik3 from '../assets/images/project/terik/terik-3.webp';
 
 // "role" (opsional) = peran saya di proyek tersebut, tampil di kartu proyek.
-// "client" (opsional), "short_name" & "tagline" = dipakai di tabel "Selected work" di beranda.
+// "short_name" & "tagline" = dipakai di kartu proyek pilihan di beranda.
 // "end_client" (opsional) = klien akhir kalau proyeknya dikerjakan lewat perusahaan lain (mis. Mamorasoft -> Petrokimia).
-//   Tanpa "client", proyek dikelompokkan per kategori (Freelance / Personal).
 const projects = [
     {
         id: 'carouselTtdPdfIndicators',
-        short_name: 'Tanda Tangan PDF',
-        tagline: { en: 'browser-only PDF signing & tools', id: 'tanda tangan & alat PDF di browser' },
+        short_name: 'PDFKit ID',
+        tagline: { en: 'Sign and scan PDFs in your browser.', id: 'Tanda tangani PDF dan kenali teks dengan OCR langsung di browser.' },
         category: 'Personal',
         images: [ttd1, ttd2, ttd3, ttd4],
-        project_name: 'Tanda Tangan PDF',
+        project_name: 'PDFKit ID — Tanda Tangan PDF',
         project_origin: 'Personal Project',
         description: {
-            en: "Sign PDFs in the browser: draw or upload a signature, place it on any page, and download the signed file. Includes 9 PDF tools such as merge, split, compress and watermark. Files never leave the device, and it works offline as a PWA.",
-            id: "Tanda tangan PDF langsung di browser: gambar atau unggah tanda tangan, tempel di halaman mana pun, lalu unduh. Dilengkapi 9 alat PDF seperti gabung, pisah, kompres dan watermark. File tidak diunggah ke server dan bisa dipakai offline sebagai PWA."
+            en: "Draw or upload a signature and place it on any PDF page. Use 15 companion tools to run merge, OCR, rotation, and watermarking in one workflow, compare revisions side by side, compress to a target size, or batch sign with reusable templates. The PWA processes documents on your device.",
+            id: "Gambar atau unggah tanda tangan, lalu tempel di halaman PDF mana pun. Gunakan 15 alat pendukung untuk menggabungkan file, menjalankan OCR, memutar halaman, dan menambah watermark dalam satu alur kerja. Kamu juga bisa membandingkan revisi, mengompres ke ukuran tertentu, dan menandatangani banyak PDF dengan template. PWA ini memproses dokumen di perangkat."
         },
-        stacks: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'pdf.js', 'pdf-lib', 'PWA'],
+        stacks: ['React', 'TypeScript', 'pdf.js', 'pdf-lib', 'Tesseract.js', 'PWA', 'Tailwind CSS', 'Vite'],
         url: 'https://ilyasistiqama.github.io/pdfkit-id/'
     },
     {
         id: 'carouselHppIndicators',
         short_name: 'Kalkulator HPP',
-        tagline: { en: 'COGS & pricing PWA', id: 'PWA HPP & harga jual' },
+        tagline: { en: 'Calculate food costs and set selling prices.', id: 'Hitung HPP dan tentukan harga jual untuk usaha makanan.' },
         category: 'Personal',
         images: [hpp1, hpp2, hpp3, hpp4],
         project_name: 'Kalkulator HPP',
@@ -91,7 +90,7 @@ const projects = [
         id: 'carouselSimpeIndicators',
         client: 'PT. Terik Indonesia Inside',
         short_name: 'SIMPe',
-        tagline: { en: 'multi-tenant livestock SaaS', id: 'SaaS peternakan multi-tenant' },
+        tagline: { en: 'Manage livestock, feed stock, and farm finances in one app.', id: 'Kelola data ternak, stok pakan, dan keuangan peternakan dalam satu aplikasi.' },
         projectPic: true,
         category: 'Company',
         images: [simpe1, simpe2, simpe3, simpe4],

@@ -2,95 +2,63 @@ import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { useLanguage } from "../context/LanguageContext";
-import SectionHeader from "../components/ui/SectionHeader";
+import Button from "../components/ui/Button";
 import projects from "../data/projects";
-import experiences from "../data/experiences";
-import slugify from "../utils/slug";
 
-// Perusahaan yang punya entri di halaman Pengalaman (nama grup bisa di-klik ke sana)
-const experienceCompanies = new Set(experiences.map((exp) => exp.company));
+const featuredProjects = [
+  "carouselSimpeIndicators",
+  "carouselTtdPdfIndicators",
+  "carouselHppIndicators",
+].map((id) => projects.find((project) => project.id === id)).filter(Boolean);
 
-// Urutan grup: kerjaan kantor/klien dulu, lalu freelance, terakhir proyek pribadi
-const CATEGORY_ORDER = ["Company", "Freelance", "Personal"];
-
-// Kelompokkan proyek per klien. Proyek tanpa "client" dikelompokkan per kategori.
-function groupProjects(t) {
-  const groups = new Map();
-  // label -> nama perusahaan di data pengalaman (untuk link), mis. grup "Freelance" -> "Freelancer"
-  const sorted = [...projects].sort(
-    (a, b) => CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category)
-  );
-
-  for (const project of sorted) {
-    const label =
-      project.client ?? (project.category === "Freelance" ? t.selected.freelance : t.selected.personal);
-    const company = project.client ?? (project.category === "Freelance" ? "Freelancer" : null);
-    if (!groups.has(label)) {
-      groups.set(label, { items: [], experience: experienceCompanies.has(company) ? company : null });
-    }
-    groups.get(label).items.push(project);
-  }
-  return [...groups.entries()];
-}
-
-// Indeks ringkas semua kerjaan: klien di kiri, proyek di kanan (terinspirasi gaya "credits list").
 export default function SelectedWork() {
   const { t, lang } = useLanguage();
 
   return (
-    <section id="selected-work" className="px-5 pt-20 md:pt-24">
-      <div className="mx-auto max-w-6xl">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeader title={t.selected.title} subtitle={t.selected.subtitle} />
-          <Link
-            to="/portfolio"
-            className="group -mt-6 mb-8 inline-flex items-center gap-2 font-mono md:mt-0 md:mb-10 text-xs text-muted transition-colors hover:text-accent"
-          >
+    <section id="selected-work" aria-labelledby="selected-work-title" className="px-5 pt-12 md:pt-16">
+      <div className="mx-auto max-w-6xl rounded-3xl border border-accent/15 bg-linear-to-b from-accent/10 to-accent/5 p-5 sm:p-8">
+        <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <h2 id="selected-work-title" className="text-3xl font-semibold md:text-4xl">{t.selected.title}</h2>
+          <Button to="/portfolio" variant="outline">
             {t.selected.all}
-            <FontAwesomeIcon icon={faArrowRight} className="transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
+            <FontAwesomeIcon icon={faArrowRight} className="text-xs" />
+          </Button>
+        </header>
 
-        <div className="animate-fade-up divide-y divide-line rounded-2xl border border-line bg-surface font-mono text-sm">
-          {groupProjects(t).map(([client, { items, experience }]) => (
-            <div key={client} className="grid gap-2 p-5 md:grid-cols-[260px_1fr] md:gap-6 md:px-8">
-              <div>
-                <h3 className="font-semibold text-fg">
-                  {experience ? (
-                    <Link
-                      to={`/experience#experience-${slugify(experience)}`}
-                      className="underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-                    >
-                      {client}
-                    </Link>
-                  ) : (
-                    client
-                  )}
-                </h3>
-                {/* Klien akhir, mis. proyek Mamorasoft yang dibuat untuk Petrokimia Gresik */}
-                {[...new Set(items.map((p) => p.end_client).filter(Boolean))].map((endClient) => (
-                  <p key={endClient} className="mt-0.5 text-xs text-muted">
-                    {t.selected.for_client} {endClient}
-                  </p>
-                ))}
-              </div>
-              <ul className="space-y-1.5">
-                {items.map((project) => (
-                  <li key={project.id}>
-                    <Link
-                      to={`/portfolio#project-${project.id}`}
-                      className="group inline-flex flex-wrap items-baseline gap-x-2 transition-colors hover:text-accent"
-                    >
-                      <span className="font-medium text-fg group-hover:text-accent">
-                        {project.short_name ?? project.project_name}
-                      </span>
-                      {project.tagline && <span className="text-muted">— {project.tagline[lang]}</span>}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[3fr_2fr]">
+          {featuredProjects.map((project, index) => {
+            const isPrimary = index === 0;
+            const titleId = `selected-${project.id}`;
+
+            return (
+              <article key={project.id} className={isPrimary ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : undefined}>
+                <Link
+                  to={`/portfolio#project-${project.id}`}
+                  aria-labelledby={titleId}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition-colors hover:border-accent/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                >
+                  <div className={`aspect-2/1 overflow-hidden border-b border-line bg-bg-alt ${isPrimary ? "lg:grow" : "lg:aspect-[5/2]"}`}>
+                    <img
+                      src={project.images[0]}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="size-full object-contain transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-4 p-4 sm:p-5">
+                    <div>
+                      <h3 id={titleId} className={isPrimary ? "text-2xl font-semibold" : "text-lg font-semibold"}>
+                        {project.short_name}
+                      </h3>
+                      <p className="mt-1 text-sm leading-6 text-muted">{project.tagline[lang]}</p>
+                    </div>
+                    <FontAwesomeIcon icon={faArrowRight} className="shrink-0 text-sm text-accent transition-transform motion-safe:group-hover:translate-x-1" />
+                  </div>
+                </Link>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

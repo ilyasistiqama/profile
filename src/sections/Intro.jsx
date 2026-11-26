@@ -16,7 +16,7 @@ export default function Intro() {
   const [zoomed, setZoomed] = useState(false);
 
   return (
-    <section id="intro" className="relative isolate px-5 pt-12 pb-20 md:pt-20 md:pb-28">
+    <section id="intro" className="relative isolate px-5 pt-12 pb-12 md:pt-20 md:pb-16">
 
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-[1.5fr_1fr]">
         <div className="animate-fade-up">
